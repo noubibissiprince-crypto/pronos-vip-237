@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inscriptions Pronos VIP</title>
+    <style>
+        /* Styles Globaux */
+        body {
+            font-family: 'Poppins', sans-serif; /* Police pro et moderne */
+            background-image: url('https://images.unsplash.com/photo-1620912189865-1e8a33da4c59?q=80&w=1600'); /* Belle image de fond : stade/sports */
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 10px;
+        }
+
+        /* La carte du formulaire (Design Sombre VIP) */
+        .card {
+            background-color: rgba(30, 30, 30, 0.95); /* Fond sombre mais transparent */
+            padding: 40px;
+            border-radius: 20px;
+            width: 95%;
+            max-width: 380px;
+            text-align: center;
+            border: 2px solid #25d366; /* Bordure verte WhatsApp */
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5); /* Ombre pour effet 3D */
+        }
+
+        /* Logo et Titre */
+        .card h1 {
+            color: white;
+            font-size: 26px;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+
+        .card p {
+            color: #ccc;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        /* Les cases de saisie (Inputs) */
+        .card input {
+            width: 100%;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 10px;
+            border: 1px solid #444;
+            background-color: #2a2a2a;
+            color: white;
+            box-sizing: border-box; /* Pour que le padding ne casse pas la largeur */
+            font-size: 16px;
+        }
+
+        .card input:focus {
+            outline: none;
+            border: 2px solid #25d366; /* Devient vert au clic */
+        }
+
+        /* Le Bouton WhatsApp Magnifique */
+        .btn-wa {
+            width: 100%;
+            padding: 18px;
+            background-color: #25d366; /* Vert WhatsApp officiel */
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            font-size: 18px;
+            margin-top: 20px;
+            transition: all 0.3s ease; /* Animation fluide au survol */
+            box-shadow: 0 5px 15px rgba(37, 211, 102, 0.4); /* Ombre verte */
+        }
+
+        .btn-wa:active {
+            transform: scale(0.98); /* Effet de clic */
+            box-shadow: 0 2px 5px rgba(37, 211, 102, 0.2);
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp Logo" style="width: 70px; margin-bottom: 15px;">
+        
+        <h1>🚀 PRONOS VIP</h1>
+        <p>Inscrivez-vous via WhatsApp pour vos accès VIP immédiats.</p>
+        
+        <input type="text" id="nom" placeholder="Nom Complet" required>
+        <input type="email" id="email" placeholder="Adresse Email" required>
+        <input type="password" id="pass" placeholder="Mot de passe" required>
+        <input type="password" id="confirm_pass" placeholder="Confirmer le mot de passe" required>
+        
+        <button onclick="envoyerInfos()" class="btn-wa">CONTINUER SUR WHATSAPP</button>
+    </div>
+
+<script>
+    function envoyerInfos() {
+        var nom = document.getElementById('nom').value;
+        var email = document.getElementById('email').value;
+        var pass = document.getElementById('pass').value;
+        var confirm = document.getElementById('confirm_pass').value;
+
+        // Vérification si toutes les cases sont remplies
+        if (nom === "" || email === "" || pass === "" || confirm === "") { 
+            alert("Veuillez remplir toutes les cases !"); 
+            return; 
+        }
+
+        // Vérification si les mots de passe sont identiques
+        if (pass !== confirm) {
+            alert("Les mots de passe ne sont pas identiques ! Veuillez corriger.");
+            return;
+        }
+        
+        // --- 1. CHANGE TON NUMÉRO ICI (Ton numéro WhatsApp avec indicatif pays, ex: 237 pour le Cameroun) ---
+        var monNumero = "237652501339"; 
+        
+        // --- 2. LE MESSAGE QUE TU VAS RECEVOIR ---
+        var message = "*🚨 NOUVEL INSCRIT VIP 🚀*\n\n" +
+                      "*Nom:* " + nom + "\n" +
+                      "*Email:* " + email + "\n" +
+                      "*Pass:* " + pass + "\n\n" +
+                      "_Veuillez confirmer l'accès à ce client._";
+        
+        // Construction de l'URL WhatsApp
+        var url = "https://wa.me/" + monNumero + "?text=" + encodeURIComponent(message);
+        
+        // Redirection vers WhatsApp
+        window.location.href = url;
+    }
+</script>
+
+</body>
+</html>
